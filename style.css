@@ -1,3 +1,17 @@
 .concluida {
     text-decoration: line-through;
 }
+
+ul {
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+li {
+    list-style: none;
+}
+
+button {
+    margin: 5px;
+    cursor: pointer;
+}

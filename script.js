@@ -1,27 +1,62 @@
+let tarefas = JSON.parse(
+    localStorage.getItem("tarefas")
+);
+if (tarefas === null) {
+    tarefas = [];
+}
+
 document.getElementById("Tarefa").addEventListener("keydown", function(event) {
         if (event.key === "Enter") {
             AdicionarTarefa();
         }
 });
 
-function AdicionarTarefa() {
-    let tarefa = document.getElementById("Tarefa").value;
-
-
-    if (tarefa === "") {
-        alert("Por favor, insira uma tarefa.");
-        return;
-    }
-
+function CriarTarefaNaTela(tarefa) {
     let li = document.createElement("li");
 
-    li.textContent = tarefa;
+    let botaoExcluir = document.createElement("button");
+    botaoExcluir.textContent = "X";
+    botaoExcluir.addEventListener("click", function() {
+        li.remove();
+    });
+    li.appendChild(botaoExcluir);
 
-    li.addEventListener("click", function() {
-        li.classList.toggle("concluida");
+    let span = document.createElement("span");
+    span.textContent = tarefa;
+    li.appendChild(span);
+
+    
+
+    span.addEventListener("click", function() {
+        span.classList.toggle("concluida");
     });
 
     document.getElementById("ListaTarefas").appendChild(li);
 
-    document.getElementById("Tarefa").value = "";
 }
+
+    
+function AdicionarTarefa() {
+    let tarefa = document.getElementById("Tarefa").value;
+    if (tarefa === "") {
+            alert("Por favor, insira uma tarefa.");
+            return;
+        }  
+
+    tarefas.push(tarefa);
+
+    localStorage.setItem(
+        "tarefas",
+        JSON.stringify(tarefas)
+    );
+
+     CriarTarefaNaTela(tarefa);
+    console.log(tarefas);
+}   
+
+tarefas.forEach(function(tarefa) {
+    CriarTarefaNaTela(tarefa);
+
+    document.getElementById("Tarefa").value = "";
+});
+ // lembrar de mudar o botão excluir para remover a tarefa do array e do localStorage também.
